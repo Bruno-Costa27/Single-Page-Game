@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trilha - Jogo de Tabuleiro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Área do Logotipo -->
+    <div id="logo">
+        <img src="logo.png" alt="Logotipo Trilha">
+        <h1>Trilha</h1>
+    </div>
+
+     <!-- Área de Identificação -->
+     <div id="identificacao">
+        <form id="register-form">
+            <label for="nick">Nick:</label>
+            <input type="text" id="nick" name="nick" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Register/Login</button>
+        </form>
+        <p id="register-status"></p>
+    </div>
+
+    <div>
+        <form id="join-form">
+            <label for="group">Group:</label>
+            <input type="text" id="group" name="group" required>
+            <br>
+            <label for="size">Size (board size):</label>
+            <input type="number" id="size" name="size" min="1" required>
+            <br>
+            <button type="submit">Join Game</button>
+        </form>
+        <p id="join-status"></p>
+        <form id="leave-form">
+            <button type="submit">Abandonar Jogo</button>
+        </form>
+        <div id="leave-status"></div>
+    </div>
+    <div id="game-container">
+        <h2>Estado do Jogo</h2>
+        <p id="game-status">Status do jogo aparecerá aqui.</p>
+        <div id="board">O tabuleiro será exibido aqui.</div>
+    </div>
+    <div id="container">
+        <!-- Configurações do Jogo -->
+        <div id="configuracoes">
+            <h2>Configurações do Jogo</h2>
+            <form id="form-configuracoes">
+                <label for="tamanho-tabuleiro">Tamanho do Tabuleiro:</label>
+                <select id="tamanho-tabuleiro" name="tamanho-tabuleiro">
+                    <option value="3">3 Quadrados</option>
+                    <option value="4">4 Quadrados</option>
+                </select>
+                <!-- Jogo contra o Computador -->
+            <label for="oponente">Oponente:</label>
+            <select id="oponente" name="oponente" disabled>
+                <option value="computador" selected>Computador</option>
+            </select>
+
+            <!-- Primeiro Jogador -->
+            <label for="primeiro-jogador">Primeiro a Jogar:</label>
+            <select id="primeiro-jogador" name="primeiro-jogador">
+                <option value="jogador">Jogador</option>
+                <option value="computador">Computador</option>
+            </select>
+
+            <!-- Nível da IA -->
+            <label for="nivel-ia">Nível da IA:</label>
+            <select id="nivel-ia" name="nivel-ia">
+                <option value="facil">Fácil</option>
+                <option value="medio">Difícil</option>
+            </select>
+                <button type="submit">Iniciar Jogo</button>
+            </form>
+            <button id="instrucoes-btn">Instruções</button>
+            <!-- Botão do Ranking -->
+            <button id="ranking-btn">Ver Ranking</button>
+            <button id="classificacoes-btn">Classificações</button>
+            <button id="desistir-btn">Desistir do Jogo</button>
+        </div>
+
+        <!-- Tabuleiro -->
+        <div id="tabuleiro-container">
+            <canvas id="tabuleiro-canvas"></canvas>
+        </div>
+    </div>
+
+    <!-- Painel de Instruções -->
+    <div id="painel-instrucoes" style="display: none;">
+        <div id="painel-content">
+            <h2>Instruções do Jogo</h2>
+            <p>Este é um resumo das regras do jogo Trilha:</p>
+            <ul>
+                <li>O jogo é jogado em um tabuleiro com quadrados concêntricos.</li>
+                <li>Cada jogador tem 3 peças por quadrado.</li>
+                <li>As peças devem ser colocadas em casas livres.</li>
+                <li>Um moinho é feito com 3 peças alinhadas.</li>
+                <li>Os jogadores alternam entre colocar peças e mover peças.</li>
+                <li>O jogo termina quando um jogador tem apenas 2 peças.</li>
+            </ul>
+            <button id="fechar-instrucoes">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Painel de Classificações -->
+<div id="painel-classificacoes" style="display: none;">
+    <div id="painel-content" style="background-color: #222; color: #fff; padding: 20px; position: absolute; top: 50px; right: 10px; border-radius: 5px; width: 250px;">
+        <h2>Classificações</h2>
+        <table style="width: 100%; color: #fff;">
+            <thead>
+                <tr>
+                    <th>Jogador</th>
+                    <th>Vitórias</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Utilizador</td>
+                    <td id="vitorias-humano">0</td>
+                </tr>
+                <tr>
+                    <td>IA</td>
+                    <td id="vitorias-computador">0</td>
+                </tr>
+            </tbody>
+        </table>
+        <button id="fechar-classificacoes" style="background-color: #f44336; color: #fff; border: none; padding: 5px 10px; margin-top: 10px; cursor: pointer;">Fechar</button>
+    </div>
+</div>
+
+<!-- Painel de Ranking -->
+<div id="painel-ranking" style="display: none;">
+    <div id="painel-content" style="background-color: #222; color: #fff; padding: 20px; position: absolute; top: 50px; right: 10px; border-radius: 5px; width: 300px;">
+        <h2>Ranking</h2>
+        <table id="tabela-ranking" style="width: 100%; color: #fff;">
+            <thead>
+                <tr>
+                    <th>Jogador</th>
+                    <th>Jogos</th>
+                    <th>Vitórias</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- As linhas serão preenchidas dinamicamente aqui -->
+            </tbody>
+        </table>
+        <button id="fechar-ranking" style="background-color: #f44336; color: #fff; border: none; padding: 5px 10px; margin-top: 10px; cursor: pointer;">Fechar</button>
+    </div>
+</div>
+
+
+    <!-- Inclusão do arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

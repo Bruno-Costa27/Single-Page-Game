@@ -1,0 +1,301 @@
+body {
+    background-color: #e3f2c1;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Estilo do Logotipo */
+#logo {
+    display: flex;
+    align-items: center; 
+    justify-content: flex-start; /* Alinhamento à esquerda */
+    margin: 20px; /* Margem ao redor */
+}
+
+#logo h1 {
+    font-size: 48px;
+    color: #2c3e50;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-left: 10px; /* Espaço entre imagem e texto */
+}
+
+#logo img {
+    width: 150px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Área de Configurações */
+#configuracoes {
+    background-color: #f9f9f9; 
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+    margin: 20px 0; /* Margem acima e abaixo, sem centralização */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+#configuracoes h2 {
+    text-align: left; /* Mudar para alinhamento à esquerda */
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+#form-configuracoes {
+    display: flex;
+    flex-direction: column;
+}
+
+#form-configuracoes label {
+    font-size: 18px;
+    color: #34495e;
+    margin-bottom: 5px;
+}
+
+#form-configuracoes select {
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #bdc3c7;
+}
+
+#form-configuracoes button {
+    padding: 10px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#form-configuracoes button:hover {
+    background-color: #2980b9;
+}
+
+#form-configuracoes button {
+    padding: 10px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px; /* Adiciona um espaço acima do botão de desistir */
+}
+
+#form-configuracoes button#desistir-jogo {
+    background-color: #e74c3c; /* Cor diferente para o botão de desistir */
+}
+
+#form-configuracoes button#desistir-jogo:hover {
+    background-color: #c0392b; /* Cor mais escura ao passar o mouse */
+}
+
+/* Estilo para o Painel de Instruções */
+#painel-instrucoes {
+    position: fixed; /* Fica fixo na tela */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Fundo semitransparente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000; /* Sobrepõe outros elementos */
+}
+
+#painel-content {
+    background-color: #fff; /* Fundo branco */
+    border-radius: 10px;
+    padding: 20px;
+    width: 400px; /* Largura do painel */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+#painel-instrucoes h2 {
+    color: #2c3e50;
+}
+
+#painel-instrucoes p {
+    color: #34495e;
+}
+
+#painel-instrucoes button {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #e74c3c; /* Cor do botão de fechar */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#painel-instrucoes button:hover {
+    background-color: #c0392b; /* Cor mais escura ao passar o mouse */
+}
+
+/* Estilo para o painel de classificações */
+#painel-classificacoes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+#painel-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+}
+
+#painel-classificacoes table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#painel-classificacoes th, #painel-classificacoes td {
+    border: 1px solid #bdc3c7;
+    padding: 8px;
+    text-align: center;
+}
+
+#painel-classificacoes th {
+    background-color: #3498db;
+    color: white;
+}
+
+/* Estilo para a área de identificação */
+#identificacao {
+    position: absolute; /* Fixa a área na posição definida */
+    top: 20px; /* Distância do topo */
+    right: 20px; /* Distância da direita */
+}
+
+#form-identificacao {
+    display: flex;
+    flex-direction: column;
+    gap: 5px; /* Espaçamento entre os campos */
+}
+
+#form-identificacao input {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #bdc3c7;
+}
+
+#form-identificacao button {
+    padding: 8px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#form-identificacao button:hover {
+    background-color: #2980b9;
+}
+
+#tabuleiro-canvas {
+    display: block;
+    margin: 20px auto;
+    background-color: #ecf0f1;
+    border: 1px solid #2c3e50;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Organizando o container principal */
+#container {
+    display: flex;
+    justify-content: space-between; /* Deixa as colunas separadas */
+    align-items: flex-start; /* Alinha no topo */
+    padding: 20px;
+}
+
+#configuracoes {
+    background-color: #f9f9f9; 
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#tabuleiro-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center; /* Centraliza o tabuleiro */
+    align-items: center;
+}
+
+#tabuleiro-canvas {
+    background-color: #fff;
+    border: 1px solid #2c3e50;
+    width: 500px;
+    height: 500px;
+}
+
+/* Botões do formulário */
+#form-configuracoes button, #instrucoes-btn, #classificacoes-btn, #ranking-btn {
+    padding: 10px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+#desistir-btn{
+    background-color: #db3434;
+    padding: 10px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#desistir-btn:hover{
+    background-color: #c0392b;
+}
+
+#form-configuracoes button:hover, #instrucoes-btn:hover, #classificacoes-btn:hover {
+    background-color: #2980b9;
+}
+
+#tabuleiro-canvas {
+    border: 1px solid black;
+    margin-top: 10px;
+}
+.peca-aguardando {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: 5px;
+}
+.peca-jogador1 {
+    background-color: red;
+}
+.peca-jogador2 {
+    background-color: blue;
+}
+
+#register-status {
+    color: red;
+    font-weight: bold;
+}
